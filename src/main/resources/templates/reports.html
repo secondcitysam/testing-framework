@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="partials/header :: header"></head>
+
+<body class="bg-light">
+
+<div th:replace="partials/navbar :: navbar"></div>
+
+<div class="container mt-5">
+
+    <div class="card shadow p-4">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 class="mb-0">Reports</h3>
+
+            <a href="/reports/pdf" class="btn btn-dark">
+                Download PDF
+            </a>
+        </div>
+
+        <table class="table table-bordered table-striped align-middle">
+
+            <tr class="table-dark">
+                <th>ID</th>
+                <th>Target</th>
+                <th>Test</th>
+                <th>Result</th>
+                <th>Severity</th>
+                <th>Evidence</th>
+            </tr>
+
+            <tr th:each="r : ${results}">
+
+                <td th:text="${r.id}"></td>
+
+                <td th:text="${r.targetName}"></td>
+
+                <td th:text="${r.testType}"></td>
+
+                <td>
+                    <span th:if="${r.result == 'PASS'}"
+                          class="badge bg-success">
+                        PASS
+                    </span>
+
+                    <span th:if="${r.result == 'FAIL'}"
+                          class="badge bg-danger">
+                        FAIL
+                    </span>
+
+                    <span th:if="${r.result == 'SKIPPED'}"
+                          class="badge bg-secondary">
+                        SKIPPED
+                    </span>
+                </td>
+
+                <td>
+                    <span th:if="${r.severity == 'HIGH'}"
+                          class="badge bg-danger">
+                        HIGH
+                    </span>
+
+                    <span th:if="${r.severity == 'MEDIUM'}"
+                          class="badge bg-warning text-dark">
+                        MEDIUM
+                    </span>
+
+                    <span th:if="${r.severity == 'LOW'}"
+                          class="badge bg-info text-dark">
+                        LOW
+                    </span>
+                </td>
+
+                <td>
+                    <a th:if="${r.screenshotPath != null}"
+                       th:href="@{/${r.screenshotPath}}"
+                       target="_blank"
+                       class="btn btn-sm btn-outline-dark">
+                        View
+                    </a>
+
+                    <span th:if="${r.screenshotPath == null}"
+                          class="text-muted">
+                        -
+                    </span>
+                </td>
+
+            </tr>
+
+        </table>
+
+    </div>
+
+</div>
+
+<div th:replace="partials/footer :: footer"></div>
+
+</body>
+</html>

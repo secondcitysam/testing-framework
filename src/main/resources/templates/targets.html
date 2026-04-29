@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="partials/header :: header"></head>
+
+<body>
+
+<div th:replace="partials/navbar :: navbar"></div>
+
+<div class="container mt-5">
+
+    <div class="card p-4 shadow">
+
+        <h3>Add Target</h3>
+
+        <form action="/targets/save" method="post">
+
+            <input class="form-control mb-3" name="name" placeholder="Application Name">
+
+            <input class="form-control mb-3" name="url" placeholder="http://192.168.x.x:8080">
+
+            <button class="btn btn-dark">Save</button>
+
+        </form>
+
+        <hr>
+
+        <h4>Saved Targets</h4>
+
+        <table class="table table-bordered mt-4">
+
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>URL</th>
+                <th>Actions</th>
+            </tr>
+
+            <tr th:each="t : ${targets}">
+                <td th:text="${t.id}"></td>
+                <td th:text="${t.name}"></td>
+                <td th:text="${t.url}"></td>
+
+                <td>
+                    <a th:href="@{'/scan/' + ${t.id}}" class="btn btn-sm btn-success">
+                        Run Scan
+                    </a>
+
+                    <a th:href="@{'/targets/delete/' + ${t.id}}" class="btn btn-sm btn-danger">
+                        Delete
+                    </a>
+                </td>
+
+            </tr>
+
+        </table>
+    </div>
+</div>
+
+</body>
+</html>
